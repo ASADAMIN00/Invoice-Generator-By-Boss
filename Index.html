@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="invoice-container">
+    <h1>Invoice Generator</h1>
+
+    <!-- Company Info -->
+    <div class="company-section">
+      <input type="text" id="companyName" placeholder="Enter Company Name" />
+      <input type="file" id="logoUpload" accept="image/*" />
+      <div class="logo-preview" id="logoPreview">Company Logo Preview</div>
+    </div>
+
+    <!-- Client Info -->
+    <div class="client-section">
+      <h3>Client Information</h3>
+      <input type="text" id="clientName" placeholder="Client Name" />
+      <input type="text" id="clientAddress" placeholder="Client Address" />
+      <input type="text" id="clientEmail" placeholder="Client Email" />
+    </div>
+
+    <!-- Invoice Info -->
+    <div class="invoice-info">
+      <label>Invoice Number:</label>
+      <input type="text" id="invoiceNumber" value="INV-001" />
+      <label>Date:</label>
+      <input type="date" id="invoiceDate" />
+    </div>
+
+    <!-- Item List -->
+    <div class="items-section">
+      <h3>Services / Products</h3>
+      <table id="itemTable">
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="itemBody">
+          <tr>
+            <td><input type="text" class="desc" placeholder="Item name" /></td>
+            <td><input type="number" class="qty" value="1" min="1" /></td>
+            <td><input type="number" class="price" value="0" min="0" /></td>
+            <td class="item-total">0</td>
+            <td><button class="delete-row">❌</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <button id="addRow">➕ Add Item</button>
+    </div>
+
+    <!-- Summary -->
+    <div class="summary">
+      <h3>Total: <span id="grandTotal">0</span> PKR</h3>
+    </div>
+
+    <!-- Notes -->
+    <div class="notes">
+      <textarea id="notes" placeholder="Additional notes..."></textarea>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="actions">
+      <button id="generatePDF">📄 Download PDF</button>
+      <button onclick="window.print()">🖨️ Print Invoice</button>
+    </div>
+
+    <!-- Live Invoice Preview -->
+    <div id="invoicePreview" class="invoice-preview">
+      <h2 id="previewCompany">Company Name</h2>
+      <img id="previewLogo" src="" alt="Company Logo" />
+      <p><strong>Invoice:</strong> <span id="previewNumber"></span></p>
+      <p><strong>Date:</strong> <span id="previewDate"></span></p>
+      <hr />
+      <h3>Bill To:</h3>
+      <p id="previewClient"></p>
+      <table id="previewTable">
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="previewItems"></tbody>
+      </table>
+      <h3>Total: <span id="previewTotal"></span> PKR</h3>
+      <p id="previewNotes"></p>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
